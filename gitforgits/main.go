@@ -1,11 +1,17 @@
 package main
 
 import (
-	"github.com/gin-gonic/gin"
-	"golang.org/x/oauth2/google"
+	"net/http"
+	"fmt"
+//	"github.com/gin-gonic/gin"
+//	"golang.org/x/oauth2/google"
 )
 
 func main() {
-	_ = gin.Default()
 
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, "Hello, world")
+	})
+
+	http.ListenAndServe(":8081", nil)
 }
